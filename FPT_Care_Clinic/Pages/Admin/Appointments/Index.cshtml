@@ -1,0 +1,33 @@
+@page
+@model FPT_Care_Clinic.Pages.Admin.Appointments.IndexModel
+@{
+    ViewData["Title"] = "All Appointments";
+}
+
+<h2>All Patient Appointments</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Patient Name</th>
+            <th>Doctor Name</th>
+            <th>Appointment Date</th>
+            <th>Booking Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var appt in Model.Appointments)
+        {
+            <tr>
+                <td>@appt.ID</td>
+                <td>@appt.Patient?.FullName</td>
+                <td>@appt.Doctor?.DoctorName</td>
+                <td>@appt.AppointmentDate.ToString("yyyy-MM-dd")</td>
+                <td>@appt.BookingDate.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@(appt.IsCancelled ? "Cancelled" : "Active")</td>
+            </tr>
+        }
+    </tbody>
+</table>

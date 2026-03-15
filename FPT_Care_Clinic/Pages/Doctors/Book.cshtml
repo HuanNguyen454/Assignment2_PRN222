@@ -1,0 +1,49 @@
+@page "{id:int}"
+@model FPT_Care_Clinic.Pages.Doctors.BookModel
+@{
+    ViewData["Title"] = "Book Appointment";
+}
+
+<h2>Book Appointment with Dr. @Model.Doctor?.DoctorName</h2>
+
+@if (!ModelState.IsValid && ModelState.ErrorCount > 0)
+{
+    <div class="alert alert-danger">
+        <div asp-validation-summary="All"></div>
+    </div>
+}
+
+@if (Model.IsSuccess)
+{
+    <div class="alert alert-success">
+        Appointment booked successfully!
+    </div>
+    <a asp-page="/Doctors/Search" class="btn btn-primary">Back to Search</a>
+}
+else if (Model.Doctor != null)
+{
+    <form method="post">
+        <div class="mb-3">
+            <label>Doctor Specialty:</label>
+            <input type="text" class="form-control" value="@Model.Doctor.Specialty" readonly />
+        </div>
+        
+        <div class="mb-3">
+            <label>License Number:</label>
+            <input type="text" class="form-control" value="@Model.Doctor.LicenseNumber" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="AppointmentDate" class="form-label">Select Date:</label>
+            <input asp-for="AppointmentDate" type="date" class="form-control" min="@DateTime.Now.ToString("yyyy-MM-dd")" />
+            <span asp-validation-for="AppointmentDate" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">Confirm Booking</button>
+        <a asp-page="/Doctors/Search" class="btn btn-secondary">Cancel</a>
+    </form>
+}
+else
+{
+    <div class="alert alert-danger">Doctor not found.</div>
+}

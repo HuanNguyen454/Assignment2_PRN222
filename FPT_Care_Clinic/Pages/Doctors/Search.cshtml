@@ -1,0 +1,47 @@
+@page
+@model FPT_Care_Clinic.Pages.Doctors.SearchModel
+@{
+    ViewData["Title"] = "Search Doctors";
+}
+
+<h2>Search Doctors</h2>
+
+<form method="get" class="mb-4 d-flex">
+    <input type="text" asp-for="SearchKeyword" class="form-control me-2" placeholder="Search by name, specialty, or license number..." />
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+@if (Model.Doctors != null && Model.Doctors.Any())
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Doctor Name</th>
+                <th>Specialty</th>
+                <th>License Number</th>
+                <th>Max Patients</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var doctor in Model.Doctors)
+            {
+                <tr>
+                    <td>@doctor.DoctorName</td>
+                    <td>@doctor.Specialty</td>
+                    <td>@doctor.LicenseNumber</td>
+                    <td>@doctor.MaxPatients</td>
+                    <td>
+                        <a asp-page="/Doctors/Book" asp-route-id="@doctor.ID" class="btn btn-success btn-sm">Book</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else if (Model.SearchKeyword != null)
+{
+    <div class="alert alert-warning">
+        No doctors available for the selected criteria.
+    </div>
+}

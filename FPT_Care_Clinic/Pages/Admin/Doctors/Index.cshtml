@@ -1,0 +1,36 @@
+@page
+@model FPT_Care_Clinic.Pages.Admin.Doctors.IndexModel
+@{
+    ViewData["Title"] = "Manage Doctors";
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h2>Manage Doctors</h2>
+    <a asp-page="/Admin/Doctors/Add" class="btn btn-primary">Add New Doctor</a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Specialty</th>
+            <th>License Number</th>
+            <th>Max Patients</th>
+            <th>Active</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var doctor in Model.Doctors)
+        {
+            <tr>
+                <td>@doctor.ID</td>
+                <td>@doctor.DoctorName</td>
+                <td>@doctor.Specialty</td>
+                <td>@doctor.LicenseNumber</td>
+                <td>@doctor.MaxPatients</td>
+                <td>@(doctor.Active ? "Yes" : "No")</td>
+            </tr>
+        }
+    </tbody>
+</table>

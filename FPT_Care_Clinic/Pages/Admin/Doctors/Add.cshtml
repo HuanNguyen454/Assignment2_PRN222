@@ -1,0 +1,58 @@
+@page
+@model FPT_Care_Clinic.Pages.Admin.Doctors.AddModel
+@{
+    ViewData["Title"] = "Add New Doctor";
+}
+
+<h2>Add New Doctor</h2>
+
+@if (!ModelState.IsValid && ModelState.ErrorCount > 0)
+{
+    <div class="alert alert-danger">
+        <div asp-validation-summary="All"></div>
+    </div>
+}
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Doctor.DoctorName" class="form-label"></label>
+        <input asp-for="Doctor.DoctorName" class="form-control" />
+        <span asp-validation-for="Doctor.DoctorName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Doctor.Specialty" class="form-label"></label>
+        <input asp-for="Doctor.Specialty" class="form-control" />
+        <span asp-validation-for="Doctor.Specialty" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Doctor.LicenseNumber" class="form-label"></label>
+        <input asp-for="Doctor.LicenseNumber" class="form-control" />
+        <span asp-validation-for="Doctor.LicenseNumber" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Doctor.MaxPatients" class="form-label"></label>
+        <input asp-for="Doctor.MaxPatients" type="number" class="form-control" />
+        <span asp-validation-for="Doctor.MaxPatients" class="text-danger"></span>
+    </div>
+
+    <hr class="mt-4 mb-4" />
+    <h4>Doctor Login Account</h4>
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Password" class="form-label"></label>
+        <input asp-for="Password" class="form-control" type="password" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Save Doctor</button>
+    <a asp-page="/Admin/Doctors/Index" class="btn btn-secondary mt-3">Cancel</a>
+</form>
